@@ -1,0 +1,32 @@
+%% Peak Fit Track • Administrator sitemap • Draft
+%% Audit log is the default tab. Sign out is under My profile.
+%% Purple nodes are proposed additions.
+flowchart LR
+  LOGIN["Admin sign-in"] --> ROOT["Admin dashboard"]
+  ROOT --> LOGS["Audit log · Default tab"]
+  ROOT --> USERS["Accounts"]
+  ROOT --> PAY["Payment reports"]
+  PAY --> TOTALS["Paid totals by currency"]
+  PAY --> DETAIL["Date, method and status breakdown"]
+  ROOT --> PROFILE["My profile"]
+  PROFILE --> EDIT["Edit display name"]
+  PROFILE --> SETTINGS["Settings"]
+  SETTINGS --> EXIT["Sign out"]
+
+  LOGS --> EVENT["Time, event and affected record"]
+
+  USERS --> LIST["Browse accounts"]
+  LIST --> ACCOUNT["Account email and role"]
+  ACCOUNT --> ROLE["Change role"]
+  ROLE --> CONFIRM["Review and confirm role change"]
+  ACCOUNT --> DELETE["Delete account"]
+  DELETE --> CHECK["Confirm deletion or cancel"]
+  USERS --> INVITE["Invite instructor by email"]
+  INVITE --> TYPE["Fitness coach or nutritionist"]
+
+  classDef root fill:#101829,color:#f3f7ff,stroke:#54f6cf,stroke-width:2px
+  classDef tab fill:#ccfbef,color:#103834,stroke:#188472,stroke-width:2px
+  classDef proposed fill:#efeaff,color:#38276e,stroke:#8161ce,stroke-dasharray:5 3
+  class ROOT root
+  class LOGS,USERS,PAY,PROFILE tab
+  class CONFIRM proposed

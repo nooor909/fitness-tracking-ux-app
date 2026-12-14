@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Peak Fit Track",
+    "slug": "fitness-nutrition-app",
+    "scheme": "fitpath",
+    "version": "0.1.0"
+  }
+}

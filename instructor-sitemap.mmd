@@ -1,0 +1,58 @@
+%% Peak Fit Track • Instructor sitemap • Draft
+%% Shared by fitness coaches and nutritionists. Purple nodes are proposed additions.
+%% The current professional editor lives in Sessions. Move it to Profile.
+flowchart LR
+  LOGIN["Staff sign-in"] --> ROOT["Instructor dashboard"]
+  ROOT --> HOME["Home"]
+  ROOT --> SESS["Sessions"]
+  ROOT --> PEOPLE["My clients"]
+  ROOT --> PLANS["Plans"]
+  ROOT --> PROFILE["Profile"]
+
+  HOME --> TODAY["Today's schedule"]
+  HOME --> NEXT["Next appointment"]
+  HOME --> QUEUE["Requests awaiting a reply"]
+  HOME --> ALERTS["Notifications"]
+  ALERTS --> READ["Mark read or dismiss"]
+  ALERTS --> OPEN["Open linked appointment"]
+
+  SESS --> AVAIL["Availability"]
+  AVAIL --> SLOT["Publish a slot<br/>Start, end and fee in EGP"]
+  AVAIL --> REMOVE["Withdraw an open slot"]
+  SESS --> REQUEST["Appointment requests"]
+  REQUEST --> DECIDE["Accept or decline"]
+  REQUEST --> ALT["Propose another available slot"]
+  ALT --> REPLY["Client accepts or declines"]
+  SESS --> UPCOMING["Upcoming appointments"]
+  UPCOMING --> DETAIL["Appointment details"]
+  DETAIL --> ALT
+  DETAIL --> CANCEL["Cancel appointment"]
+  SESS --> HIST["Session history"]
+  HIST --> REVIEW["View rating and review"]
+
+  PEOPLE --> LIST["Clients linked to my plans or sessions"]
+  LIST --> CLIENT["Client overview"]
+  CLIENT --> CP["Assigned plans"]
+  CLIENT --> CS["Appointment history"]
+
+  PLANS --> MY["Assigned plans"]
+  MY --> EDIT["View or edit plan"]
+  PLANS --> NEW["Create plan"]
+  NEW --> COACH["Fitness coach<br/>Exercises, instructions and video links"]
+  NEW --> NUTRI["Nutritionist<br/>Meals and recipe instructions"]
+  COACH --> ASSIGN["Assign by client email"]
+  NUTRI --> ASSIGN
+  EDIT --> ASSIGN
+  ASSIGN --> VIS["Private by default<br/>Optional directory listing"]
+
+  PROFILE --> PUBLIC["Professional profile<br/>Name, speciality and introduction"]
+  PROFILE --> PREVIEW["Preview public listing"]
+  PROFILE --> ACCOUNT["Account email and role"]
+  PROFILE --> LOGOUT["Sign out"]
+
+  classDef root fill:#101829,color:#f3f7ff,stroke:#54f6cf,stroke-width:2px
+  classDef tab fill:#ccfbef,color:#103834,stroke:#188472,stroke-width:2px
+  classDef proposed fill:#efeaff,color:#38276e,stroke:#8161ce,stroke-dasharray:5 3
+  class ROOT root
+  class HOME,SESS,PLANS,PROFILE tab
+  class PEOPLE,LIST,CLIENT,CP,CS,TODAY,QUEUE,OPEN,PREVIEW proposed

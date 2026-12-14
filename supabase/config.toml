@@ -1,0 +1,29 @@
+project_id = "fitness-nutrition-app"
+
+[auth]
+site_url = "http://localhost:8081/"
+additional_redirect_urls = ["fitpath://auth"]
+enable_anonymous_sign_ins = false
+minimum_password_length = 12
+password_requirements = "lower_upper_letters_digits"
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[auth.email.template.confirmation]
+subject = "Confirm your Peak Fit Track account"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Reset your Peak Fit Track password"
+content_path = "./supabase/templates/recovery.html"
+
+[db.seed]
+enabled = true
+sql_paths = ["../database/schema.sql", "../database/client_onboarding.sql", "../database/admin_dashboard.sql", "../database/admin_operations.sql", "../database/erd_tables.sql", "../database/erd_attributes.sql", "../database/client_account.sql"]
+
+[functions.fitness-api]
+# The shared authenticate middleware calls Auth.getUser for every protected request.
+verify_jwt = false
+entrypoint = "./functions/fitness-api/index.js"
